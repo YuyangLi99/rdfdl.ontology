@@ -1,0 +1,262 @@
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <http://schema.org/> .
+@prefix wild:   <http://purl.org/wild/vocab#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix sosa:   <http://www.w3.org/ns/sosa/> .
+@prefix rdfdl:  <http://ex.org/rdfdl#> .
+
+<>
+    a owl:Ontology ;
+    dc:title "RDFdl Ontology"@en ;
+    dcterms:abstract ""@en ;
+    rdfs:comment ""@en ;
+    dc:description ""@en ;
+    dcterms:creator ""@de ;
+    dcterms:publisher "Karlsruhe Institute of Technology (KIT)" ;
+    dcterms:created "2026-06-15T00:00:00Z"^^xsd:dateTime ;
+    dcterms:issued "2026-06-16T00:00:00Z"^^xsd:dateTime ;
+    dc:versionInfo "1.0"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    owl:versionInfo "1.0"@en ;
+    dcterms:source <http://purl.org/wild/vocab> ,
+        <http://www.w3.org/ns/dcat#> ,
+        <http://www.w3.org/ns/sosa/> ,
+        <http://www.w3.org/ns/ssn/> ,
+        <http://www.w3.org/ns/prov#> ;
+    owl:imports <http://purl.org/wild/vocab> ,
+        <http://www.w3.org/ns/dcat#> ,
+        <http://www.w3.org/ns/sosa/> ,
+        <http://www.w3.org/ns/ssn/> ,
+        <http://www.w3.org/ns/prov#> .
+    # TODO: dcterms:bibliographicCitation <> once paper published
+    # TODO: dcterms:identifier <> once doi of paper available
+
+# Re-Used terms from other vocabularies
+
+wild:WorkflowModel a rdfs:Class ;
+    rdfs:label "Workflow Model" .
+
+wild:Activity a rdfs:Class ;
+    rdfs:label "Activity" .
+
+wild:State a rdfs:Class ;
+    rdfs:label "State" .
+
+sosa:Actuator a rdfs:Class ;
+    rdfs:label "Actuator" .
+
+prov:Agent a rdfs:Class ;
+    rdfs:label "Agent" .
+
+prov:Entity a rdfs:Class ;
+    rdfs:label "Entity" .
+
+schema:Device a rdfs:Class ;
+    rdfs:label "Device" ;
+    rdfs:subClassOf schema:Product .
+
+# RDFdL terms
+
+rdfdl:Mode a rdfs:Class ;
+    rdfs:label "Mode" ;
+    rdfs:comment "" .
+
+rdfdl:ModeRecord a rdfs:Class ;
+    rdfs:label "Mode record" ;
+    rdfs:comment "" .
+
+rdfdl:ODE a rdfs:Class ;
+    rdfs:label "Ordinary differential equation" ;
+    rdfs:comment "" .
+
+rdfdl:Variable a rdfs:Class ;
+    rdfs:label "Variable" ;
+    rdfs:comment "" .
+
+
+# Core properties
+
+
+rdfdl:initialState a rdf:Property ;
+    rdfs:label "initial state" ;
+    rdfs:domain rdfdl:WorkflowModel ;
+    rdfs:range wild:State .
+
+rdfdl:hasShape a rdf:Property ;
+    rdfs:label "has shape" ;
+    rdfs:domain wild:State ;
+    rdfs:range sh:NodeShape .
+
+rdfdl:hasOven a rdf:Property ;
+    rdfs:label "has oven" ;
+    rdfs:domain wild:State ;
+    rdfs:range schema:Device .
+
+rdfdl:hasDevice a rdf:Property ;
+    rdfs:label "has device" ;
+    rdfs:comment "indicates the device that a mode record describes" ;
+    rdfs:domain rdfdl:ModeRecord ;
+    rdfs:range schema:Device .
+
+rdfdl:hasMode a rdf:Property ;
+    rdfs:label "has mode" ;
+    rdfs:domain rdfdl:ModeRecord ;
+    rdfs:range rdfdl:Mode .
+
+rdfdl:hasODE a rdf:Property ;
+    rdfs:label "has ODE" ;
+    rdfs:domain rdfdl:ModeRecord ;
+    rdfs:range rdfdl:ODE .
+
+rdfdl:derivative a rdf:Property ;
+    rdfs:label "derivative" ;
+    rdfs:domain rdfdl:ODE ;
+    rdfs:range xsd:string .
+
+rdfdl:startingCondition a rdf:Property ;
+    rdfs:label "starting condition" ;
+    rdfs:domain rdfdl:ODE ;
+    rdfs:range xsd:string .
+
+rdfdl:endingCondition a rdf:Property ;
+    rdfs:label "ending condition" ;
+    rdfs:domain rdfdl:ODE ;
+    rdfs:range xsd:string .
+
+rdfdl:evolutionDomainConstraint a rdf:Property ;
+    rdfs:label "evolution domain constraint" ;
+    rdfs:domain rdfdl:ODE ;
+    rdfs:range xsd:string .
+
+rdfdl:evolvingVariable a rdf:Property ;
+    rdfs:label "evolving variable" ;
+    rdfs:domain rdfdl:ODE ;
+    rdfs:range rdfdl:Variable .
+
+
+# State-transition properties
+
+
+rdfdl:transition a rdf:Property ;
+    rdfs:label "state transition" ;
+    rdfs:domain wild:State ;
+    rdfs:range wild:State .
+
+rdfdl:next a rdf:Property ;
+    rdfs:label "next state" ;
+    rdfs:subPropertyOf rdfdl:transition ;
+    rdfs:domain wild:State ;
+    rdfs:range wild:State .
+
+rdfdl:ModeChange a rdf:Property ;
+    rdfs:subPropertyOf rdfdl:transition ;
+    rdfs:domain wild:State ;
+    rdfs:range wild:State .
+
+
+# SHACL shapes for the ontology
+
+rdfdl:StateShape a sh:NodeShape ;
+    sh:targetClass wild:State ;
+    sh:property [
+        sh:path rdfdl:hasDevice ;
+        sh:class schema:Device ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path sh:shapesGraph ;
+        sh:class sh:NodeShape ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ] .
+
+rdfdl:ModeRecordShape a sh:NodeShape ;
+    sh:targetClass rdfdl:ModeRecord ;
+    sh:property [
+        sh:path rdfdl:hasDevice ;
+        sh:class schema:Device ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path rdfdl:hasMode ;
+        sh:class rdfdl:Mode ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path rdfdl:hasODE ;
+        sh:class rdfdl:ODE ;
+        sh:node rdfdl:ODEShape ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ] .
+
+rdfdl:ODEShape a sh:NodeShape ;
+    sh:targetClass rdfdl:ODE ;
+    sh:property [
+        sh:path rdfdl:derivative ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path rdfdl:startingCondition ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path rdfdl:endingCondition ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path rdfdl:evolutionDomainConstraint ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path rdfdl:evolvingVariable ;
+        sh:class rdfdl:Variable ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ] .
+
+rdfdl:DeviceValueShape a sh:NodeShape ;
+    sh:targetClass schema:Device ;
+    sh:property [
+        sh:path rdfdl:mode ;
+        sh:class rdfdl:Mode ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path rdfdl:x ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ] .
+
+
+
+rdfdl :variableShape a sh:NodeShape ;
+     sh:targetClass rdfdl:Variable ;
+     sh:property [
+         sh:path rdfs:label ;
+         sh:datatype xsd:string ;
+         sh:maxCount 1 ;
+         sh:minCount 1
+     ] ;
+     sh:property [
+         sh:path rdfs:comment ;
+         sh:datatype xsd:string ;
+         sh:minCount 1 ;
+         sh:maxCount 1 
+     ] .
