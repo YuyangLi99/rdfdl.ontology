@@ -6,7 +6,7 @@
 @prefix wild:   <http://purl.org/wild/vocab#> .
 @prefix prov:   <http://www.w3.org/ns/prov#> .
 @prefix sosa:   <http://www.w3.org/ns/sosa/> .
-@prefix rdfdl:  <http://ex.org/rdfdl#> .
+@prefix rdfdl:  <https://purl.archive.org/rdfdl/vocab#> .
 
 <>
     a owl:Ontology ;
