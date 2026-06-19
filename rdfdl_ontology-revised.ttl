@@ -54,7 +54,7 @@ prov:Agent a rdfs:Class ;
 prov:Entity a rdfs:Class ;
     rdfs:label "Entity" .
 
-schema:Device a rdfs:Class ;
+ssn:System a rdfs:Class ;
     rdfs:label "Device" ;
     rdfs:subClassOf schema:Product .
 
@@ -93,13 +93,13 @@ rdfdl:hasShape a rdf:Property ;
 rdfdl:hasOven a rdf:Property ;
     rdfs:label "has oven" ;
     rdfs:domain wild:State ;
-    rdfs:range schema:Device .
+    rdfs:range ssn:System .
 
 rdfdl:hasDevice a rdf:Property ;
     rdfs:label "has device" ;
     rdfs:comment "indicates the device that a mode record describes" ;
     rdfs:domain rdfdl:ModeRecord ;
-    rdfs:range schema:Device .
+    rdfs:range ssn:System .
 
 rdfdl:hasMode a rdf:Property ;
     rdfs:label "has mode" ;
@@ -163,7 +163,7 @@ rdfdl:StateShape a sh:NodeShape ;
     sh:targetClass wild:State ;
     sh:property [
         sh:path rdfdl:hasDevice ;
-        sh:class schema:Device ;
+        sh:class ssn:System ;
         sh:minCount 1 ;
         sh:maxCount 1
     ] ;
@@ -178,7 +178,7 @@ rdfdl:ModeRecordShape a sh:NodeShape ;
     sh:targetClass rdfdl:ModeRecord ;
     sh:property [
         sh:path rdfdl:hasDevice ;
-        sh:class schema:Device ;
+        sh:class ssn:System ;
         sh:minCount 1 ;
         sh:maxCount 1
     ] ;
@@ -230,7 +230,7 @@ rdfdl:ODEShape a sh:NodeShape ;
     ] .
 
 rdfdl:DeviceValueShape a sh:NodeShape ;
-    sh:targetClass schema:Device ;
+    sh:targetClass ssn:System ;
     sh:property [
         sh:path rdfdl:mode ;
         sh:class rdfdl:Mode ;
@@ -246,7 +246,7 @@ rdfdl:DeviceValueShape a sh:NodeShape ;
 
 
 
-rdfdl :variableShape a sh:NodeShape ;
+rdfdl:variableShape a sh:NodeShape ;
      sh:targetClass rdfdl:Variable ;
      sh:property [
          sh:path rdfs:label ;
