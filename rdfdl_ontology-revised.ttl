@@ -6,6 +6,10 @@
 @prefix wild:   <http://purl.org/wild/vocab#> .
 @prefix prov:   <http://www.w3.org/ns/prov#> .
 @prefix sosa:   <http://www.w3.org/ns/sosa/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix dc:      <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ssn:     <http://www.w3.org/ns/ssn/> . 
 @prefix rdfdl:  <https://purl.archive.org/rdfdl/vocab#> .
 
 <>
@@ -76,13 +80,11 @@ rdfdl:Variable a rdfs:Class ;
     rdfs:label "Variable" ;
     rdfs:comment "" .
 
-
 # Core properties
-
 
 rdfdl:initialState a rdf:Property ;
     rdfs:label "initial state" ;
-    rdfs:domain rdfdl:WorkflowModel ;
+    rdfs:domain wild:WorkflowModel ;
     rdfs:range wild:State .
 
 rdfdl:hasShape a rdf:Property ;
@@ -90,10 +92,10 @@ rdfdl:hasShape a rdf:Property ;
     rdfs:domain wild:State ;
     rdfs:range sh:NodeShape .
 
-rdfdl:hasOven a rdf:Property ;
-    rdfs:label "has oven" ;
+rdfdl:involvesDevice a rdf:Property ;
+    rdfs:label "involves device"@en ;
     rdfs:domain wild:State ;
-    rdfs:range ssn:System .
+    rdfs:range ssn:System ;
 
 rdfdl:hasDevice a rdf:Property ;
     rdfs:label "has device" ;
@@ -136,9 +138,12 @@ rdfdl:evolvingVariable a rdf:Property ;
     rdfs:domain rdfdl:ODE ;
     rdfs:range rdfdl:Variable .
 
+rdfdl:symbol a rdf:Property ;
+    rdfs:label "symbol"@en ;
+    rdfs:domain rdfdl:Variable ;
+    rdfs:range xsd:string ;
 
 # State-transition properties
-
 
 rdfdl:transition a rdf:Property ;
     rdfs:label "state transition" ;
@@ -162,13 +167,12 @@ rdfdl:ModeChange a rdf:Property ;
 rdfdl:StateShape a sh:NodeShape ;
     sh:targetClass wild:State ;
     sh:property [
-        sh:path rdfdl:hasDevice ;
+        sh:path rdfdl:involvesDevice ;
         sh:class ssn:System ;
         sh:minCount 1 ;
-        sh:maxCount 1
     ] ;
     sh:property [
-        sh:path sh:shapesGraph ;
+        sh:path rdfdl:shapesGraph ;
         sh:class sh:NodeShape ;
         sh:minCount 1 ;
         sh:maxCount 1
@@ -237,14 +241,6 @@ rdfdl:DeviceValueShape a sh:NodeShape ;
         sh:minCount 1 ;
         sh:maxCount 1
     ] ;
-    sh:property [
-        sh:path rdfdl:x ;
-        sh:datatype xsd:decimal ;
-        sh:minCount 1 ;
-        sh:maxCount 1
-    ] .
-
-
 
 rdfdl:variableShape a sh:NodeShape ;
      sh:targetClass rdfdl:Variable ;
@@ -254,9 +250,13 @@ rdfdl:variableShape a sh:NodeShape ;
          sh:maxCount 1 ;
          sh:minCount 1
      ] ;
+    sh:property [
+        sh:path rdfdl:symbol ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 
+    ] ;
      sh:property [
          sh:path rdfs:comment ;
          sh:datatype xsd:string ;
-         sh:minCount 1 ;
-         sh:maxCount 1 
+         sh:maxCount 1
      ] .
